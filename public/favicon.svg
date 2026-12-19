@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="8" fill="#171717"/>
+  <!-- Evorique Impact Mark: Angular Asterisk / Interrupted Crosshair Motif -->
+  <g fill="#D9FF43">
+    <!-- North Point -->
+    <polygon points="32,8 35,26 32,23 29,26" />
+    <!-- South Point -->
+    <polygon points="32,56 35,38 32,41 29,38" />
+    <!-- East Point -->
+    <polygon points="56,32 38,35 41,32 38,29" />
+    <!-- West Point -->
+    <polygon points="8,32 26,35 23,32 26,29" />
+    <!-- Diagonal NE -->
+    <polygon points="49,15 36.5,27.5 39,25 41.5,22.5" />
+    <!-- Diagonal SW -->
+    <polygon points="15,49 27.5,36.5 25,39 22.5,41.5" />
+    <!-- Diagonal NW -->
+    <polygon points="15,15 27.5,27.5 25,25 22.5,22.5" />
+    <!-- Diagonal SE -->
+    <polygon points="49,49 36.5,36.5 39,39 41.5,41.5" />
+    <!-- Central impact core -->
+    <circle cx="32" cy="32" r="2.5" fill="#171717" stroke="#D9FF43" stroke-width="2"/>
+  </g>
+</svg>
