@@ -22,7 +22,7 @@ export interface BrandConfig {
 }
 
 export const BRAND: BrandConfig = {
-  name: 'Evorique',
+  name: 'EVORIQUE',
   tagline: 'Digital experiences that leave a mark.',
   philosophy: 'Good work speaks through the details.',
   positioning:

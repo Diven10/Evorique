@@ -74,19 +74,19 @@ export const Navbar: React.FC = () => {
             className="group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#292622]"
             aria-label={`${BRAND.name} Home`}
           >
-            <span className="font-serif text-2xl sm:text-[26px] tracking-tight font-normal text-[#292622] group-hover:text-[#756F65] transition-colors">
+            <span className="font-serif text-2xl sm:text-[26px] tracking-normal font-normal text-[#292622] group-hover:text-[#756F65] transition-colors">
               {BRAND.name}
             </span>
           </Link>
 
           {/* Desktop Navigation Links & CTA */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-9 lg:gap-11" aria-label="Primary">
             {BRAND.navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.href)}
-                className="font-sans text-[13px] tracking-wide text-[#5E584F] hover:text-[#292622] transition-colors duration-200"
+                className="font-serif text-[17px] lg:text-[18px] text-[#756F65] hover:text-[#292622] transition-colors duration-200"
               >
                 {link.label}
               </a>
@@ -95,7 +95,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={handleStartProject}
-              className="border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-sans text-[12px] font-medium tracking-wide px-4 py-2 transition-colors duration-200 cursor-pointer"
+              className="border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-serif italic text-[17px] px-5 py-2 transition-colors duration-200 cursor-pointer"
             >
               Start a project
             </button>

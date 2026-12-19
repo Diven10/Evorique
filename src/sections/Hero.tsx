@@ -82,7 +82,7 @@ export const Hero: React.FC = () => {
           </span>
         </h1>
 
-        <p className="reveal-fade-desc font-sans text-[#3D3934] text-base sm:text-lg md:text-[19px] leading-relaxed max-w-2xl mx-auto mt-5 sm:mt-7 font-normal">
+        <p className="reveal-fade-desc font-serif text-[#756F65] text-lg sm:text-xl md:text-[22px] leading-relaxed max-w-2xl mx-auto mt-6 sm:mt-8">
           Evorique is a creative technology studio crafting template-free storefronts and digital products for boutique D2C brands and modern founders.
         </p>
 
