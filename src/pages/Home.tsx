@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Hero } from '../sections/Hero';
 import { PageMeta } from '../components/PageMeta';
-import { ProjectPreviewFrame } from '../components/ProjectPreviewFrame';
+import { LiveSitePreview } from '../components/LiveSitePreview';
 import { PROJECTS } from '../data/projects';
 import { siteConfig } from '../lib/siteConfig';
 
@@ -57,18 +57,13 @@ export const Home: React.FC = () => {
       {/* 1. Hero */}
       <Hero />
 
-      {/* 2. Selected Work Teaser (Lightweight Static Preview Cards — No iframes on /) */}
+      {/* 2. Live Showcase of Brands We Have Brought Online */}
       <section className="border-t border-[#D8D1C5] bg-[#F5F1E7] px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
-        <div className="mx-auto max-w-7xl space-y-14 sm:space-y-16">
+        <div className="mx-auto max-w-7xl space-y-16 sm:space-y-24">
           <div className="flex flex-col gap-4 border-b border-[#D8D1C5] pb-8 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
-              <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#756F65]">
-                Selected Work
-              </p>
-              <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
-                Brands we have brought <span className="italic">online.</span>
-              </h2>
-            </div>
+            <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
+              Brands we have brought <span className="italic">online.</span>
+            </h2>
 
             <Link
               to="/work"
@@ -79,42 +74,92 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
-            {PROJECTS.map((project) => (
-              <article key={project.id} className="group flex flex-col">
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="block space-y-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#292622]"
-                >
-                  <ProjectPreviewFrame project={project} />
+          <div className="space-y-20 sm:space-y-28 lg:space-y-32">
+            {PROJECTS.map((project, index) => {
+              const isReversed = index % 2 === 1;
 
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-sans text-[11px] font-medium tracking-wider text-[#756F65]">
+              return (
+                <article
+                  key={project.id}
+                  className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-14"
+                >
+                  {/* Live Website Preview Column */}
+                  <div
+                    className={`min-w-0 lg:col-span-7 ${
+                      isReversed ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <LiveSitePreview
+                      url={project.liveUrl}
+                      label={project.liveLabel}
+                      title={project.title}
+                    />
+                  </div>
+
+                  {/* Project Details Column */}
+                  <div
+                    className={`min-w-0 space-y-5 lg:col-span-5 ${
+                      isReversed ? 'lg:order-1 lg:pr-4' : 'lg:order-2 lg:pl-4'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-sans text-xs font-medium tracking-wider text-[#756F65]">
                         {project.index}
                       </span>
-                      <span className="h-px w-4 bg-[#D8D1C5]" aria-hidden="true" />
-                      <span className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#756F65]">
-                        {project.filterCategory}
+                      <span className="h-px w-5 bg-[#D8D1C5]" aria-hidden="true" />
+                      <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#756F65]">
+                        {project.tag}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-2xl font-normal tracking-tight text-[#292622] transition-colors group-hover:text-[#5E584F] sm:text-[28px] sm:leading-[1.12]">
-                      {project.title}
+                    <h3 className="font-serif text-3xl font-normal tracking-tight text-[#292622] sm:text-4xl lg:text-[42px] lg:leading-[1.08]">
+                      <Link
+                        to={`/work/${project.slug}`}
+                        className="transition-colors hover:text-[#5E584F]"
+                      >
+                        {project.title}
+                      </Link>
                     </h3>
 
-                    <p className="font-sans text-sm leading-relaxed text-[#5E584F] line-clamp-3">
+                    <p className="font-sans text-[15px] leading-relaxed text-[#5E584F] sm:text-base">
                       {project.summary}
                     </p>
 
-                    <span className="inline-flex items-center gap-1 pt-1 font-serif italic text-base text-[#292622] transition-colors group-hover:text-[#756F65]">
-                      <span>View case study</span>
-                      <ArrowRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-200 group-hover:translate-x-1" />
-                    </span>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+                      <Link
+                        to={`/work/${project.slug}`}
+                        className="group/link inline-flex items-center gap-1 border-b border-[#292622] pb-0.5 font-serif italic text-lg text-[#292622] transition-colors hover:border-[#756F65] hover:text-[#756F65]"
+                      >
+                        <span>View case study</span>
+                        <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover/link:translate-x-1" />
+                      </Link>
+
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/ext inline-flex items-center gap-1 font-sans text-sm text-[#756F65] transition-colors hover:text-[#292622]"
+                      >
+                        <span>Live Site</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.5] opacity-70 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5" />
+                      </a>
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/gh inline-flex items-center gap-1 font-sans text-sm text-[#756F65] transition-colors hover:text-[#292622]"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.5] opacity-70 transition-transform duration-200 group-hover/gh:-translate-y-0.5 group-hover/gh:translate-x-0.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </Link>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -123,14 +168,9 @@ export const Home: React.FC = () => {
       <section className="border-t border-[#D8D1C5] bg-[#F5F1E7] px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-7xl space-y-12 sm:space-y-14">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
-              <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#756F65]">
-                What We Build
-              </p>
-              <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
-                Built around <span className="italic">your brand.</span>
-              </h2>
-            </div>
+            <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
+              Built around <span className="italic">your brand.</span>
+            </h2>
 
             <Link
               to="/services"

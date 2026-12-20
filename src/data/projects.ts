@@ -114,34 +114,34 @@ export const PROJECTS: Project[] = [
     index: '03',
     title: 'Innovest',
     filterCategory: 'Web Platforms',
-    tag: 'Digital Product · Full-Stack Platform',
-    focus: 'Full-Stack Architecture & Data Clarity',
-    deliverable: 'End-to-End Web Product',
+    tag: 'Event Registration · Campus Platform',
+    focus: 'Event Registration & Discovery',
+    deliverable: 'Responsive Registration Site',
     liveUrl: 'https://innovest-mocha.vercel.app',
     liveLabel: 'innovest-mocha.vercel.app',
     githubUrl: 'https://github.com/Diven10/Innovest',
     imagePath: '/images/projects/innovest.png',
     summary:
-      'An end-to-end digital product engineered for clarity and speed—combining structured data presentation with a frictionless, modern user flow.',
+      'The event registration page built for GDG on Campus VIT Mumbai’s Innovest—where founders came to invest in student projects. Designed for clarity, fast browsing, and effortless sign-ups.',
     brief:
-      'Presenting structured information clearly without overwhelming the user is a common product challenge. Innovest required a clean, functional web product capable of turning complex details into a calm, scannable experience.',
+      'Innovest was a flagship GDG on Campus VIT Mumbai event connecting student builders with real founders looking to invest in student projects. The event needed a dedicated, credible registration page that explained the opportunity clearly and made signing up effortless.',
     approach:
-      'Built on a component-driven architecture with legible data states and crisp responsive interactions. Every screen prioritizes clarity over ornament so users can navigate information quickly on any device.',
+      'We structured the page around a clear event flow—highlighting what founders and student teams could expect, keeping key details easy to scan, and ensuring a fast, responsive registration experience across both mobile and desktop.',
     highlights: [
       {
-        title: 'Full-stack product execution',
+        title: 'Event-focused storytelling',
         description:
-          'Engineered end-to-end with modular, maintainable components structured for future iteration.',
+          'Presents the Innovest concept clearly so student teams and founders immediately understand the format and stakes.',
       },
       {
-        title: 'Fast page rendering',
+        title: 'Effortless registration flow',
         description:
-          'Lightweight assets and clean interaction patterns keep navigation responsive across desktop and mobile.',
+          'Streamlined, mobile-friendly layout built to make registering quick with zero unnecessary friction.',
       },
       {
         title: 'Deployed on Vercel',
         description:
-          'Shipped with modern build tooling and continuous production deployment.',
+          'Shipped with modern frontend tooling and fast page loads for smooth event-day traffic.',
       },
     ],
     nextSlug: 'sanyam-arts',
