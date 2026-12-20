@@ -50,7 +50,7 @@ export const Home: React.FC = () => {
   return (
     <main className="bg-[#F5F1E7] text-[#292622]">
       <PageMeta
-        title="Evorique — Digital experiences that leave a mark."
+        title="Evorique"
         description={siteConfig.description}
       />
 
