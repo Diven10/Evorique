@@ -66,7 +66,7 @@ export const Home: React.FC = () => {
                 Selected Work
               </p>
               <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
-                Built for the <span className="italic">live web.</span>
+                Brands we have brought <span className="italic">online.</span>
               </h2>
             </div>
 
@@ -128,7 +128,7 @@ export const Home: React.FC = () => {
                 What We Build
               </p>
               <h2 className="font-serif text-4xl font-normal tracking-tight text-[#292622] sm:text-5xl md:text-6xl">
-                Crafted without <span className="italic">templates.</span>
+                Built around <span className="italic">your brand.</span>
               </h2>
             </div>
 
