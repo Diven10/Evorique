@@ -1,111 +1,160 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { ProjectLens } from '../components/ProjectLens';
-import { PROJECTS } from '../data/projects';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
+import { ProjectPreviewFrame } from '../components/ProjectPreviewFrame';
+import {
+  PROJECTS,
+  PROJECT_FILTERS,
+  type ProjectFilterCategory,
+} from '../data/projects';
 
 export const Work: React.FC = () => {
+  const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>('All');
+
+  const visibleProjects =
+    activeFilter === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.filterCategory === activeFilter);
+
   return (
-    <div className="pt-32 sm:pt-40 md:pt-48 pb-24 px-6 sm:px-10 lg:px-12 bg-[#F5F1E7]">
-      <div className="max-w-6xl mx-auto space-y-20 sm:space-y-28">
-        {/* Page Header */}
-        <div className="space-y-5 max-w-3xl">
-          <p className="font-serif italic text-base sm:text-lg text-[#756F65]">
-            Portfolio &amp; Selected Projects
+    <main className="bg-[#F5F1E7] pt-32 pb-24 px-6 sm:pt-40 sm:px-10 md:pt-44 lg:px-12">
+      <PageMeta
+        title="Selected Work — Evorique"
+        description="Selected web experiences, boutique showcases, and full-stack digital products crafted by Evorique."
+      />
+
+      <div className="mx-auto max-w-7xl space-y-14 sm:space-y-18">
+        {/* Header */}
+        <header className="space-y-5 max-w-3xl">
+          <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#756F65]">
+            Archive
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-[#292622] tracking-tight leading-[1.02]">
+          <h1 className="font-serif text-5xl font-normal leading-[1.03] tracking-tight text-[#292622] sm:text-6xl md:text-7xl">
             Selected work<span className="italic">.</span>
           </h1>
-          <p className="font-serif text-xl sm:text-2xl text-[#756F65] leading-relaxed">
-            Digital projects shaped by curiosity, thoughtful design, and careful execution. Each case study documents the design decisions, engineering architecture, and technical challenges involved.
+          <p className="font-sans text-base leading-relaxed text-[#5E584F] sm:text-lg">
+            Template-free storefronts, interactive portals, and digital products built for clarity, speed, and lasting presence.
           </p>
-        </div>
+        </header>
 
-        {/* Project Gallery */}
-        <div className="space-y-20 sm:space-y-28">
-          {PROJECTS.map((project, index) => {
-            const isFeatured = index === 0;
+        {/* Client-side Filter Bar */}
+        <div
+          className="flex flex-wrap items-center gap-2 border-y border-[#D8D1C5] py-4 sm:gap-3"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {PROJECT_FILTERS.map((filter) => {
+            const isActive = activeFilter === filter;
             return (
-              <article key={project.id} className="group space-y-6">
-                <Link
-                  to={`/work/${project.slug}`}
-                  className="block overflow-hidden border border-[#D8D1C5] bg-[#FFFFFF] transition-all duration-300 group-hover:border-[#292622]"
-                  aria-label={`View ${project.title} case study`}
-                >
-                  <ProjectLens badgeNumber={`№ ${project.number}`} label="Explore Case Study">
-                    <div className={`${isFeatured ? 'aspect-[16/9]' : 'aspect-[16/10]'} w-full overflow-hidden bg-[#EAE4D6]`}>
-                      <img
-                        src={project.coverImage}
-                        alt={`${project.title} — ${project.category}`}
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.015] transition-transform duration-700 ease-out"
-                        loading={isFeatured ? 'eager' : 'lazy'}
-                      />
-                    </div>
-                  </ProjectLens>
-                </Link>
-
-                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pt-2">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-baseline gap-3">
-                      <h2 className="font-serif text-3xl sm:text-4xl text-[#292622] font-normal group-hover:text-[#756F65] transition-colors">
-                        <Link to={`/work/${project.slug}`}>{project.title}</Link>
-                      </h2>
-                      <span className="font-serif italic text-base text-[#756F65]">
-                        — {project.shortDescription}
-                      </span>
-                    </div>
-                    <p className="font-serif text-lg sm:text-xl text-[#756F65] max-w-3xl leading-relaxed">
-                      {project.summary}
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {project.techStack.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-serif text-xs text-[#756F65] border border-[#D8D1C5] px-2.5 py-1"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-4 flex-shrink-0 pt-2 sm:pt-0">
-                    <span className="font-serif text-xs uppercase tracking-wider text-[#756F65] border border-[#D8D1C5] px-2.5 py-1">
-                      {project.category.split('/')[0].trim()}
-                    </span>
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="font-serif italic text-lg text-[#292622] hover:text-[#756F65] inline-flex items-center gap-1 group-hover:underline underline-offset-4"
-                    >
-                      <span>Read case study</span>
-                      <ArrowUpRight className="w-4 h-4 stroke-[1.5]" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(filter)}
+                className={`cursor-pointer border px-4 py-1.5 font-sans text-xs tracking-wide transition-colors duration-200 ${
+                  isActive
+                    ? 'border-[#292622] bg-[#292622] text-[#F5F1E7]'
+                    : 'border-[#D8D1C5] bg-transparent text-[#5E584F] hover:border-[#292622] hover:text-[#292622]'
+                }`}
+              >
+                {filter}
+              </button>
             );
           })}
         </div>
 
-        {/* Closing CTA */}
-        <div className="border-t border-[#D8D1C5] pt-16 flex flex-col sm:flex-row items-start sm:items-baseline justify-between gap-6">
-          <div className="space-y-2 max-w-md">
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#292622] font-normal">
-              Have something meaningful to build?
+        {/* 2-Column Editorial Archive Grid */}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:gap-x-14 lg:gap-y-20">
+          {visibleProjects.map((project, index) => (
+            <article
+              key={project.id}
+              className={`group flex flex-col space-y-6 ${
+                index === 2 && activeFilter === 'All'
+                  ? 'md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-12 md:space-y-0'
+                  : ''
+              }`}
+            >
+              <Link
+                to={`/work/${project.slug}`}
+                className={`block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#292622] ${
+                  index === 2 && activeFilter === 'All' ? 'md:col-span-7' : ''
+                }`}
+              >
+                <ProjectPreviewFrame project={project} />
+              </Link>
+
+              <div
+                className={`space-y-4 ${
+                  index === 2 && activeFilter === 'All' ? 'md:col-span-5' : ''
+                }`}
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-sans text-xs font-medium tracking-wider text-[#756F65]">
+                    {project.index}
+                  </span>
+                  <span className="h-px w-5 bg-[#D8D1C5]" aria-hidden="true" />
+                  <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-[#756F65]">
+                    {project.tag}
+                  </span>
+                </div>
+
+                <h2 className="font-serif text-3xl font-normal tracking-tight text-[#292622] sm:text-4xl">
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="transition-colors hover:text-[#5E584F]"
+                  >
+                    {project.title}
+                  </Link>
+                </h2>
+
+                <p className="font-sans text-sm leading-relaxed text-[#5E584F] sm:text-[15px]">
+                  {project.summary}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+                  <Link
+                    to={`/work/${project.slug}`}
+                    className="group/link inline-flex items-center gap-1 border-b border-[#292622] pb-0.5 font-serif italic text-lg text-[#292622] transition-colors hover:border-[#756F65] hover:text-[#756F65]"
+                  >
+                    <span>View case study</span>
+                    <ArrowRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover/link:translate-x-1" />
+                  </Link>
+
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/ext inline-flex items-center gap-1 font-sans text-sm text-[#756F65] transition-colors hover:text-[#292622]"
+                  >
+                    <span>Live Site</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 stroke-[1.5] transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="flex flex-col items-start justify-between gap-6 border-t border-[#D8D1C5] pt-14 sm:flex-row sm:items-end">
+          <div className="max-w-md space-y-2">
+            <h2 className="font-serif text-3xl font-normal text-[#292622] sm:text-4xl">
+              Ready to build yours<span className="italic">?</span>
             </h2>
-            <p className="font-serif italic text-lg text-[#756F65]">
-              Let's explore how we can bring it to life.
+            <p className="font-sans text-sm text-[#5E584F]">
+              Booking founding client slots for boutique D2C storefronts and custom web builds.
             </p>
           </div>
-
           <Link
             to="/contact"
-            className="border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-serif italic text-lg px-8 py-3.5 transition-colors"
+            className="border border-[#292622] bg-[#292622] px-7 py-3.5 font-serif italic text-lg text-[#F5F1E7] transition-colors hover:bg-[#3D3934]"
           >
             Start a project
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 };

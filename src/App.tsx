@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { InquiryProvider } from './context/InquiryContext';
 import { Home } from './pages/Home';
 import { Work } from './pages/Work';
 import { ProjectDetail } from './pages/ProjectDetail';
 import { ServicesPage } from './pages/ServicesPage';
-import { StudioPage } from './pages/StudioPage';
+import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFound } from './pages/NotFound';
 
@@ -16,7 +15,7 @@ function ScrollHandler() {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     } else {
       const id = hash.slice(1);
       window.setTimeout(() => {
@@ -30,26 +29,25 @@ function ScrollHandler() {
 
 export const App: React.FC = () => {
   return (
-    <InquiryProvider>
-      <div className="flex flex-col min-h-screen bg-[#F5F1E7] text-[#292622] selection:bg-[#D8D1C5] selection:text-[#292622] font-serif relative overflow-x-hidden">
-        <div className="paper-grain" aria-hidden="true" />
-        <ScrollHandler />
-        <Navbar />
-        <div className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/work/:slug" element={<ProjectDetail />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/studio" element={<StudioPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/404" element={<NotFound />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </div>
-        <Footer />
+    <div className="flex flex-col min-h-screen bg-[#F5F1E7] text-[#292622] selection:bg-[#D8D1C5] selection:text-[#292622] font-serif relative overflow-x-hidden">
+      <div className="paper-grain" aria-hidden="true" />
+      <ScrollHandler />
+      <Navbar />
+      <div className="flex-grow">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:slug" element={<ProjectDetail />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/studio" element={<Navigate to="/about" replace />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/404" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </div>
-    </InquiryProvider>
+      <Footer />
+    </div>
   );
 };
 

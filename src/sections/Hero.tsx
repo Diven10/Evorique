@@ -1,23 +1,17 @@
 import React, { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Volume2, VolumeX } from 'lucide-react';
-import { useInquiry } from '../context/InquiryContext';
 
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [hasVideo, setHasVideo] = useState<boolean>(false);
-  const { openInquiry } = useInquiry();
 
   const toggleSound = () => {
     if (!videoRef.current) return;
     const nextMuted = !isMuted;
     videoRef.current.muted = nextMuted;
     setIsMuted(nextMuted);
-  };
-
-  const scrollToWork = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -45,7 +39,7 @@ export const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#F5F1E7]/20 via-transparent to-[#F5F1E7]/75" />
       </div>
 
-      {/* Floating Sound Toggle (Only visible if video has loaded) */}
+      {/* Floating Sound Toggle */}
       {hasVideo && (
         <button
           type="button"
@@ -88,21 +82,19 @@ export const Hero: React.FC = () => {
 
         {/* CTAs */}
         <div className="reveal-fade-actions flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 mt-9 sm:mt-11 w-full sm:w-auto">
-          <a
-            href="#work"
-            onClick={scrollToWork}
+          <Link
+            to="/work"
             className="w-full sm:w-auto inline-flex items-center justify-center border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-serif italic text-lg sm:text-[19px] px-8 py-3.5 transition-colors duration-200 shadow-sm"
           >
             View selected work
-          </a>
+          </Link>
 
-          <button
-            type="button"
-            onClick={openInquiry}
-            className="w-full sm:w-auto inline-flex items-center justify-center border border-[#292622]/35 bg-[#F5F1E7]/85 hover:bg-[#FFFFFF] hover:border-[#292622] text-[#292622] font-serif italic text-lg sm:text-[19px] px-8 py-3.5 transition-colors duration-200 backdrop-blur-sm cursor-pointer"
+          <Link
+            to="/contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center border border-[#292622]/35 bg-[#F5F1E7]/85 hover:bg-[#FFFFFF] hover:border-[#292622] text-[#292622] font-serif italic text-lg sm:text-[19px] px-8 py-3.5 transition-colors duration-200 backdrop-blur-sm"
           >
             Start a project
-          </button>
+          </Link>
         </div>
       </div>
     </section>

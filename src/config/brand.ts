@@ -1,3 +1,5 @@
+import { siteConfig } from '../lib/siteConfig';
+
 export interface BrandConfig {
   name: string;
   tagline: string;
@@ -5,6 +7,7 @@ export interface BrandConfig {
   positioning: string;
   email: string;
   availability: string;
+  location: string;
   socials: {
     label: string;
     url: string;
@@ -22,39 +25,28 @@ export interface BrandConfig {
 }
 
 export const BRAND: BrandConfig = {
-  name: 'EVORIQUE',
-  tagline: 'Digital experiences that leave a mark.',
+  name: siteConfig.wordmark,
+  tagline: siteConfig.tagline,
   philosophy: 'Good work speaks through the details.',
-  positioning:
-    'Evorique is a creative technology studio crafting template-free storefronts and digital products for boutique D2C brands and modern founders.',
-  email: 'contact@evorique.dev',
+  positioning: siteConfig.description,
+  email: siteConfig.email,
   availability: 'Currently booking founding client slots',
+  location: siteConfig.location,
   socials: [
     {
-      label: 'Instagram',
-      url: 'https://instagram.com/evorique.dev',
-      handle: '@evorique.dev',
-    },
-    {
-      label: 'WhatsApp',
-      url: 'https://wa.me/',
-      handle: 'WhatsApp',
-    },
-    {
       label: 'GitHub',
-      url: 'https://github.com/Diven10',
-      handle: 'GitHub',
+      url: siteConfig.github,
+      handle: 'Diven10',
     },
   ],
   navLinks: [
-    { label: 'Work', href: '#work' },
-    { label: 'Services', href: '#services' },
-    { label: 'Philosophy', href: '#philosophy' },
-    { label: 'Process', href: '#process' },
+    { label: 'Work', href: '/work' },
+    { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
   ],
   form: {
-    endpoint: '',
-    fallbackEmail: 'contact@evorique.dev',
-    isDemoMode: true,
+    endpoint: siteConfig.formEndpoint,
+    fallbackEmail: siteConfig.email,
+    isDemoMode: !siteConfig.formEndpoint,
   },
 };

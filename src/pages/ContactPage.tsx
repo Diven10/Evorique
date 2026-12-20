@@ -1,102 +1,80 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, AlertCircle } from 'lucide-react';
-import { BRAND } from '../config/brand';
+import { ArrowUpRight, Check, CheckCircle2, Copy } from 'lucide-react';
+import { PageMeta } from '../components/PageMeta';
+import { siteConfig, getWhatsAppUrl } from '../lib/siteConfig';
 
-interface FormData {
-  name: string;
-  email: string;
-  company: string;
+const PROJECT_TYPES = [
+  'Boutique D2C Storefront',
+  'Digital Product / Web App',
+  'Brand & Interactive Site',
+];
+
+const PACKAGE_OPTIONS = [
+  'Launch Store',
+  'Full Storefront',
+  'Custom Flagship',
+  'Not sure yet',
+];
+
+interface FormState {
   projectType: string;
-  budget: string;
-  timeline: string;
-  description: string;
-  _honeypot?: string;
+  selectedPackage: string;
+  name: string;
+  brand: string;
+  contact: string;
+  message: string;
 }
 
 interface FormErrors {
   name?: string;
-  email?: string;
-  projectType?: string;
-  description?: string;
+  contact?: string;
+  message?: string;
 }
 
 export const ContactPage: React.FC = () => {
-  const successRef = React.useRef<HTMLDivElement>(null);
-  const [formData, setFormData] = useState<FormData>({
+  const [form, setForm] = useState<FormState>({
+    projectType: PROJECT_TYPES[0],
+    selectedPackage: 'Not sure yet',
     name: '',
-    email: '',
-    company: '',
-    projectType: 'Websites & Landing Pages',
-    budget: '',
-    timeline: '',
-    description: '',
-    _honeypot: '',
+    brand: '',
+    contact: '',
+    message: '',
   });
-
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
-  React.useEffect(() => {
-    if (submitted && successRef.current) {
-      successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const whatsappUrl = getWhatsAppUrl(siteConfig.whatsappNumber);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable; silently ignore
     }
-  }, [submitted]);
-
-  const projectTypes = [
-    'Websites & Landing Pages',
-    'Full-Stack Web Applications',
-    'Maintenance & Improvements',
-    'Custom Engineering & Data Systems',
-  ];
-
-  const budgetOptions = [
-    'Under ₹10,000',
-    '₹10,000–₹25,000',
-    '₹25,000–₹50,000',
-    '₹50,000+',
-  ];
-
-  const timelineOptions = [
-    'Immediate (< 2 weeks)',
-    'Within 1 month',
-    '1–3 months',
-    'Flexible',
-  ];
+  };
 
   const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Please provide your name.';
+    const next: FormErrors = {};
+    if (!form.name.trim()) next.name = 'Please enter your name.';
+    if (!form.contact.trim()) {
+      next.contact = 'Please enter your email or WhatsApp number.';
     }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email address is required.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please provide a valid email address.';
+    if (!form.message.trim()) {
+      next.message = 'Please tell us briefly what you are building.';
     }
-
-    if (!formData.projectType) {
-      newErrors.projectType = 'Please select a project type.';
-    }
-
-    if (!formData.description.trim()) {
-      newErrors.description = 'Please tell us briefly about your project.';
-    } else if (formData.description.trim().length < 15) {
-      newErrors.description = 'Please share a few more details (minimum 15 characters).';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({ ...prev, [name]: value }));
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -104,331 +82,372 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (formData._honeypot) {
-      console.warn('Bot detected via honeypot.');
-      return;
-    }
-
-    if (!validate()) {
-      return;
-    }
+    if (!validate()) return;
 
     setIsSubmitting(true);
-    setServerError(null);
-
     try {
-      if (BRAND.form.endpoint && BRAND.form.endpoint.trim() !== '') {
-        const response = await fetch(BRAND.form.endpoint, {
+      if (siteConfig.formEndpoint) {
+        await fetch(siteConfig.formEndpoint, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            company: formData.company || 'Not specified',
-            projectType: formData.projectType,
-            budget: formData.budget || 'Not specified',
-            timeline: formData.timeline || 'Not specified',
-            description: formData.description,
+            ...form,
             timestamp: new Date().toISOString(),
           }),
         });
-
-        if (!response.ok) {
-          throw new Error('Endpoint responded with an error. Please email us directly.');
-        }
       } else {
-        // Honest client-side simulation when no endpoint is configured
-        await new Promise((resolve) => setTimeout(resolve, 600));
+        await new Promise((resolve) => setTimeout(resolve, 400));
       }
-
       setSubmitted(true);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Failed to send enquiry. Please email us directly.';
-      setServerError(msg);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const resetForm = () => {
-    setFormData({
-      name: '',
-      email: '',
-      company: '',
-      projectType: 'Websites & Landing Pages',
-      budget: '',
-      timeline: '',
-      description: '',
-      _honeypot: '',
-    });
-    setSubmitted(false);
-    setErrors({});
-  };
+  const mailtoSubject = encodeURIComponent(
+    `Project Inquiry — ${form.brand || form.projectType}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Project Type: ${form.projectType}\nPackage: ${form.selectedPackage}\nName: ${form.name}\nBrand / Project: ${form.brand || 'N/A'}\nEmail / WhatsApp: ${form.contact}\n\n${form.message}`
+  );
 
   return (
-    <div className="pt-32 sm:pt-40 md:pt-48 pb-24 px-6 sm:px-10 lg:px-12 bg-[#F5F1E7]">
-      <div className="max-w-5xl mx-auto space-y-16 sm:space-y-24">
-        {/* Page Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div className="lg:col-span-7 space-y-5">
-            <p className="font-serif italic text-base sm:text-lg text-[#756F65]">
-              Project Inquiries &amp; Commissions
-            </p>
-            <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-normal text-[#292622] tracking-tight leading-[1.02]">
-              Have something meaningful to <span className="italic">build?</span>
-            </h1>
-            <p className="font-serif text-xl sm:text-2xl text-[#756F65] leading-relaxed">
-              Tell us what you're working on. Let's explore how we can bring it to life. We review every brief thoroughly and respond with clear initial suggestions.
-            </p>
+    <main className="bg-[#F5F1E7] pt-32 pb-24 px-6 sm:pt-40 sm:px-10 md:pt-44 lg:px-12">
+      <PageMeta
+        title="Start a project — Evorique"
+        description="Currently booking founding client slots for boutique D2C storefronts and custom web builds. Typically replies within 24 hours."
+      />
+
+      <div className="mx-auto max-w-7xl space-y-16 sm:space-y-20">
+        {/* Header */}
+        <header className="max-w-3xl space-y-5">
+          <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-[#756F65]">
+            Start a project
+          </p>
+          <h1 className="font-serif text-5xl font-normal leading-[1.03] tracking-tight text-[#292622] sm:text-6xl md:text-7xl">
+            Have something meaningful to <span className="italic">build?</span>
+          </h1>
+          <p className="font-sans text-base leading-relaxed text-[#5E584F] sm:text-lg">
+            Currently booking founding client slots for boutique D2C storefronts and custom web builds. Typically replies within 24 hours.
+          </p>
+        </header>
+
+        {/* 2-Column Editorial Layout */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Inquiry Form */}
+          <div className="border border-[#D8D1C5] bg-[#FAF7F0] p-6 sm:p-10 lg:col-span-7 lg:p-12">
+            {submitted ? (
+              <div className="space-y-6 py-8 text-center">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[#292622] text-[#292622]">
+                  <CheckCircle2 className="h-6 w-6 stroke-[1.5]" />
+                </div>
+
+                <div className="space-y-2">
+                  <h2 className="font-serif text-3xl font-normal text-[#292622] sm:text-4xl">
+                    Thank you, {form.name}.
+                  </h2>
+                  <p className="mx-auto max-w-md font-sans text-sm leading-relaxed text-[#5E584F]">
+                    We&apos;ve captured your brief for{' '}
+                    <span className="text-[#292622]">{form.projectType}</span> ({form.selectedPackage}). Use the button below to launch a pre-filled email directly to {siteConfig.email}.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+                  <a
+                    href={`mailto:${siteConfig.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
+                    className="inline-flex items-center justify-center gap-1.5 border border-[#292622] bg-[#292622] px-7 py-3 font-serif italic text-lg text-[#F5F1E7] transition-colors hover:bg-[#3D3934]"
+                  >
+                    <span>Send via email app</span>
+                    <ArrowUpRight className="h-4 w-4 stroke-[1.5]" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setForm({
+                        projectType: PROJECT_TYPES[0],
+                        selectedPackage: 'Not sure yet',
+                        name: '',
+                        brand: '',
+                        contact: '',
+                        message: '',
+                      });
+                    }}
+                    className="font-sans text-xs text-[#756F65] underline underline-offset-4 transition-colors hover:text-[#292622]"
+                  >
+                    Start another note
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-7" noValidate>
+                {/* Project Type Pills */}
+                <fieldset className="space-y-3">
+                  <legend className="font-sans text-xs font-medium text-[#292622]">
+                    Project Type
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROJECT_TYPES.map((type) => {
+                      const active = form.projectType === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          onClick={() => setForm((p) => ({ ...p, projectType: type }))}
+                          aria-pressed={active}
+                          className={`cursor-pointer border px-3.5 py-2 font-sans text-xs transition-colors ${
+                            active
+                              ? 'border-[#292622] bg-[#292622] text-[#F5F1E7]'
+                              : 'border-[#D8D1C5] bg-[#FFFFFF] text-[#5E584F] hover:border-[#292622] hover:text-[#292622]'
+                          }`}
+                        >
+                          {type}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                {/* Package Pills */}
+                <fieldset className="space-y-3">
+                  <legend className="font-sans text-xs font-medium text-[#292622]">
+                    Package
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PACKAGE_OPTIONS.map((pkg) => {
+                      const active = form.selectedPackage === pkg;
+                      return (
+                        <button
+                          key={pkg}
+                          type="button"
+                          onClick={() =>
+                            setForm((p) => ({ ...p, selectedPackage: pkg }))
+                          }
+                          aria-pressed={active}
+                          className={`cursor-pointer border px-3.5 py-2 font-sans text-xs transition-colors ${
+                            active
+                              ? 'border-[#292622] bg-[#292622] text-[#F5F1E7]'
+                              : 'border-[#D8D1C5] bg-[#FFFFFF] text-[#5E584F] hover:border-[#292622] hover:text-[#292622]'
+                          }`}
+                        >
+                          {pkg}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                {/* Name & Brand */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-name"
+                      className="block font-sans text-xs font-medium text-[#292622]"
+                    >
+                      Name <span className="text-[#756F65]">*</span>
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className={`w-full border bg-[#FFFFFF] px-3.5 py-2.5 font-sans text-sm text-[#292622] placeholder:text-[#756F65]/60 focus:outline-none transition-colors ${
+                        errors.name
+                          ? 'border-red-400'
+                          : 'border-[#D8D1C5] focus:border-[#292622]'
+                      }`}
+                    />
+                    {errors.name && (
+                      <p className="font-sans text-[11px] text-red-600">{errors.name}</p>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-brand"
+                      className="block font-sans text-xs font-medium text-[#292622]"
+                    >
+                      Brand / Project Name
+                    </label>
+                    <input
+                      id="contact-brand"
+                      name="brand"
+                      type="text"
+                      value={form.brand}
+                      onChange={handleChange}
+                      placeholder="e.g. Atelier Studio"
+                      className="w-full border border-[#D8D1C5] bg-[#FFFFFF] px-3.5 py-2.5 font-sans text-sm text-[#292622] placeholder:text-[#756F65]/60 focus:border-[#292622] focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {/* Email or WhatsApp */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-reach"
+                    className="block font-sans text-xs font-medium text-[#292622]"
+                  >
+                    Email or WhatsApp <span className="text-[#756F65]">*</span>
+                  </label>
+                  <input
+                    id="contact-reach"
+                    name="contact"
+                    type="text"
+                    required
+                    value={form.contact}
+                    onChange={handleChange}
+                    placeholder="you@brand.com or +91 ..."
+                    className={`w-full border bg-[#FFFFFF] px-3.5 py-2.5 font-sans text-sm text-[#292622] placeholder:text-[#756F65]/60 focus:outline-none transition-colors ${
+                      errors.contact
+                        ? 'border-red-400'
+                        : 'border-[#D8D1C5] focus:border-[#292622]'
+                    }`}
+                  />
+                  {errors.contact && (
+                    <p className="font-sans text-[11px] text-red-600">{errors.contact}</p>
+                  )}
+                </div>
+
+                {/* Message */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block font-sans text-xs font-medium text-[#292622]"
+                  >
+                    Tell us what you&apos;re building <span className="text-[#756F65]">*</span>
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    required
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Share a quick overview of your storefront, product catalog, or launch timeline..."
+                    className={`w-full resize-none border bg-[#FFFFFF] px-3.5 py-2.5 font-sans text-sm leading-relaxed text-[#292622] placeholder:text-[#756F65]/60 focus:outline-none transition-colors ${
+                      errors.message
+                        ? 'border-red-400'
+                        : 'border-[#D8D1C5] focus:border-[#292622]'
+                    }`}
+                  />
+                  {errors.message && (
+                    <p className="font-sans text-[11px] text-red-600">{errors.message}</p>
+                  )}
+                </div>
+
+                <div className="space-y-3 pt-1">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full cursor-pointer border border-[#292622] bg-[#292622] px-6 py-3.5 font-serif italic text-lg text-[#F5F1E7] transition-colors hover:bg-[#3D3934] disabled:opacity-50"
+                  >
+                    {isSubmitting ? 'Preparing inquiry…' : 'Send inquiry'}
+                  </button>
+
+                  <p className="text-center font-sans text-xs text-[#756F65]">
+                    Prefer direct email?{' '}
+                    <a
+                      href={`mailto:${siteConfig.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
+                      className="text-[#292622] underline underline-offset-4 transition-colors hover:text-[#756F65]"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </p>
+                </div>
+              </form>
+            )}
           </div>
 
-          <div className="lg:col-span-5 lg:text-right space-y-4 pt-2">
-            <div className="space-y-1">
-              <p className="font-serif text-xs uppercase tracking-wider text-[#756F65]">
-                Direct Contact
+          {/* Right: Direct Contact Details */}
+          <aside className="space-y-10 lg:col-span-5 lg:pt-2">
+            <div className="space-y-3 border-b border-[#D8D1C5] pb-8">
+              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#756F65]">
+                Direct Email
               </p>
               <a
-                href={`mailto:${BRAND.email}`}
-                className="inline-flex items-center gap-1 font-serif text-xl sm:text-2xl text-[#292622] hover:text-[#756F65] underline underline-offset-4 decoration-[#D8D1C5] hover:decoration-[#292622] transition-colors"
+                href={`mailto:${siteConfig.email}`}
+                className="block font-serif text-2xl text-[#292622] underline underline-offset-4 decoration-[#D8D1C5] transition-colors hover:text-[#756F65] hover:decoration-[#292622] sm:text-3xl"
               >
-                <span>{BRAND.email}</span>
-                <ArrowUpRight className="w-5 h-5 stroke-[1.5]" />
+                {siteConfig.email}
               </a>
-            </div>
-
-            <div className="space-y-1 font-serif text-base text-[#756F65]">
-              <p>Turnaround: Response within 24–48 hours</p>
-              <p className="italic">NDA signed on request</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Form Container */}
-        <div className="border border-[#D8D1C5] bg-[#FFFFFF] p-8 sm:p-12 md:p-16">
-          {submitted ? (
-            <div ref={successRef} className="space-y-6 py-6 text-center animate-in fade-in duration-300">
-              <div className="w-12 h-12 border border-[#292622] text-[#292622] mx-auto flex items-center justify-center">
-                <CheckCircle2 className="w-6 h-6 stroke-[1.5]" />
-              </div>
-
-              <div className="space-y-2">
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#292622] font-normal">
-                  Thank you, {formData.name}.
-                </h2>
-                <p className="font-serif text-lg sm:text-xl text-[#756F65] max-w-md mx-auto leading-relaxed">
-                  We've received your note regarding <span className="italic text-[#292622]">{formData.projectType}</span> and will review your specifications thoughtfully.
-                </p>
-              </div>
-
-              <div className="pt-4 text-xs font-serif text-[#756F65] max-w-md mx-auto border-t border-[#D8D1C5]">
-                {BRAND.form.endpoint ? (
-                  <span>Delivered to configured endpoint.</span>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex cursor-pointer items-center gap-1.5 font-sans text-xs text-[#756F65] transition-colors hover:text-[#292622]"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 stroke-[1.75]" />
+                    <span>Email copied</span>
+                  </>
                 ) : (
-                  <span>
-                    Note: Form endpoint can be connected in <code className="bg-[#F5F1E7] px-1 py-0.5">src/config/brand.ts</code>. Direct inquiries can also be sent to {BRAND.email}.
-                  </span>
+                  <>
+                    <Copy className="h-3.5 w-3.5 stroke-[1.5]" />
+                    <span>Copy email</span>
+                  </>
                 )}
-              </div>
+              </button>
+            </div>
 
-              <div className="pt-4">
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="font-serif italic text-base text-[#292622] underline underline-offset-4 hover:text-[#756F65]"
+            <div className="space-y-2 border-b border-[#D8D1C5] pb-8">
+              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#756F65]">
+                Studio Location
+              </p>
+              <p className="font-serif text-2xl text-[#292622]">
+                {siteConfig.location}
+              </p>
+              <p className="font-sans text-xs text-[#756F65]">
+                Working with boutique brands across India and worldwide.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#756F65]">
+                Elsewhere
+              </p>
+              <div className="flex flex-col items-start gap-2.5">
+                <a
+                  href={siteConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 font-serif text-xl text-[#292622] transition-colors hover:text-[#756F65]"
                 >
-                  Send another message
-                </button>
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+
+                {siteConfig.instagram && (
+                  <a
+                    href={siteConfig.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 font-serif text-xl text-[#292622] transition-colors hover:text-[#756F65]"
+                  >
+                    <span>Instagram</span>
+                    <ArrowUpRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 font-serif text-xl text-[#292622] transition-colors hover:text-[#756F65]"
+                  >
+                    <span>WhatsApp</span>
+                    <ArrowUpRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
               </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-8" noValidate>
-              {/* Bot Honeypot */}
-              <input
-                type="text"
-                name="_honeypot"
-                value={formData._honeypot || ''}
-                onChange={handleChange}
-                style={{ display: 'none' }}
-                tabIndex={-1}
-                autoComplete="off"
-              />
-
-              {serverError && (
-                <div className="p-4 border border-red-300 bg-red-50 text-red-800 font-serif text-base flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                  <div>{serverError}</div>
-                </div>
-              )}
-
-              {/* Name & Email */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                <div className="space-y-2">
-                  <label htmlFor="name" className="block font-serif text-lg text-[#292622]">
-                    Your Name <span className="text-[#756F65]">*</span>
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Jane Doe"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className={`w-full bg-[#FFFFFF] border px-4 py-3 font-serif text-lg text-[#292622] placeholder:text-[#756F65]/50 focus:outline-none transition-colors ${
-                      errors.name ? 'border-red-400' : 'border-[#D8D1C5] focus:border-[#292622]'
-                    }`}
-                  />
-                  {errors.name && (
-                    <p className="font-serif italic text-sm text-red-600">{errors.name}</p>
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="email" className="block font-serif text-lg text-[#292622]">
-                    Email Address <span className="text-[#756F65]">*</span>
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="jane@example.com"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className={`w-full bg-[#FFFFFF] border px-4 py-3 font-serif text-lg text-[#292622] placeholder:text-[#756F65]/50 focus:outline-none transition-colors ${
-                      errors.email ? 'border-red-400' : 'border-[#D8D1C5] focus:border-[#292622]'
-                    }`}
-                  />
-                  {errors.email && (
-                    <p className="font-serif italic text-sm text-red-600">{errors.email}</p>
-                  )}
-                </div>
-              </div>
-
-              {/* Company & Project Type */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                <div className="space-y-2">
-                  <label htmlFor="company" className="block font-serif text-lg text-[#292622]">
-                    Company or Project <span className="font-serif italic text-sm text-[#756F65]">(Optional)</span>
-                  </label>
-                  <input
-                    id="company"
-                    type="text"
-                    name="company"
-                    placeholder="Acme Studio"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="w-full bg-[#FFFFFF] border border-[#D8D1C5] focus:border-[#292622] px-4 py-3 font-serif text-lg text-[#292622] placeholder:text-[#756F65]/50 focus:outline-none"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="projectType" className="block font-serif text-lg text-[#292622]">
-                    Project Type <span className="text-[#756F65]">*</span>
-                  </label>
-                  <select
-                    id="projectType"
-                    name="projectType"
-                    value={formData.projectType}
-                    onChange={handleChange}
-                    className="w-full bg-[#FFFFFF] border border-[#D8D1C5] focus:border-[#292622] px-4 py-3 font-serif text-lg text-[#292622] focus:outline-none"
-                  >
-                    {projectTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Budget & Timeline */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                <div className="space-y-2">
-                  <label htmlFor="budget" className="block font-serif text-lg text-[#292622]">
-                    Budget Range <span className="font-serif italic text-sm text-[#756F65]">(Optional)</span>
-                  </label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                    className="w-full bg-[#FFFFFF] border border-[#D8D1C5] focus:border-[#292622] px-4 py-3 font-serif text-lg text-[#292622] focus:outline-none"
-                  >
-                    <option value="">Select a range...</option>
-                    {budgetOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label htmlFor="timeline" className="block font-serif text-lg text-[#292622]">
-                    Timeline Aspiration <span className="font-serif italic text-sm text-[#756F65]">(Optional)</span>
-                  </label>
-                  <select
-                    id="timeline"
-                    name="timeline"
-                    value={formData.timeline}
-                    onChange={handleChange}
-                    className="w-full bg-[#FFFFFF] border border-[#D8D1C5] focus:border-[#292622] px-4 py-3 font-serif text-lg text-[#292622] focus:outline-none"
-                  >
-                    <option value="">Select a timeframe...</option>
-                    {timelineOptions.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Project Description */}
-              <div className="space-y-2">
-                <label htmlFor="description" className="block font-serif text-lg text-[#292622]">
-                  Project Description <span className="text-[#756F65]">*</span>
-                </label>
-                <textarea
-                  id="description"
-                  name="description"
-                  rows={4}
-                  required
-                  placeholder="Share what you are looking to build, design aesthetic references, or specific technical goals..."
-                  value={formData.description}
-                  onChange={handleChange}
-                  className={`w-full bg-[#FFFFFF] border px-4 py-3 font-serif text-lg text-[#292622] placeholder:text-[#756F65]/50 focus:outline-none leading-relaxed transition-colors ${
-                    errors.description ? 'border-red-400' : 'border-[#D8D1C5] focus:border-[#292622]'
-                  }`}
-                />
-                {errors.description && (
-                  <p className="font-serif italic text-sm text-red-600">{errors.description}</p>
-                )}
-              </div>
-
-              {/* Submit CTA */}
-              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-serif italic text-lg sm:text-[19px] px-8 py-3.5 transition-colors disabled:opacity-50 cursor-pointer"
-                >
-                  {isSubmitting ? 'Sending enquiry...' : 'Send project enquiry'}
-                </button>
-
-                <p className="font-serif italic text-sm text-[#756F65]">
-                  We reply within 24–48 hours. Zero spam guaranteed.
-                </p>
-              </div>
-            </form>
-          )}
+          </aside>
         </div>
       </div>
-    </div>
+    </main>
   );
 };

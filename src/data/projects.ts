@@ -1,179 +1,160 @@
+export type ProjectFilterCategory =
+  | 'All'
+  | 'Boutique & Showcase'
+  | 'Web Platforms';
+
 export interface Project {
   id: string;
-  number: string;
   slug: string;
+  index: string;
   title: string;
+  filterCategory: Exclude<ProjectFilterCategory, 'All'>;
   tag: string;
-  category: string;
-  shortDescription: string;
-  summary: string;
-  statusBadge: string;
-  isSelfInitiated: boolean;
-  coverImage: string;
+  focus: string;
+  deliverable: string;
   liveUrl: string;
   liveLabel: string;
-  liveDemoUrl?: string;
   githubUrl?: string;
-  additionalImages?: {
-    url: string;
-    caption: string;
-  }[];
-  metrics?: {
-    label: string;
-    value: string;
-    sublabel?: string;
-  }[];
-  contextProblem: string;
-  objectives: string[];
-  roleAndContributions: string[];
-  designAndTechnicalApproach: string;
-  keyFeatures: {
+  imagePath: string;
+  summary: string;
+  brief: string;
+  approach: string;
+  highlights: {
     title: string;
     description: string;
   }[];
-  techStack: string[];
-  nextProjectId: string;
+  nextSlug: string;
 }
+
+export const PROJECT_FILTERS: ProjectFilterCategory[] = [
+  'All',
+  'Boutique & Showcase',
+  'Web Platforms',
+];
 
 export const PROJECTS: Project[] = [
   {
     id: 'sanyam-arts',
-    number: '01',
     slug: 'sanyam-arts',
+    index: '01',
     title: 'Sanyam Arts',
+    filterCategory: 'Boutique & Showcase',
     tag: 'Boutique Showcase · Web Experience',
-    category: 'Boutique Showcase · Web Experience',
-    shortDescription:
-      'A calm, editorial web experience designed to let handcrafted work take center stage—replacing cluttered templates with clean typography, tactile pacing, and effortless browsing.',
-    summary:
-      'A calm, editorial web experience designed to let handcrafted work take center stage—replacing cluttered templates with clean typography, tactile pacing, and effortless browsing.',
-    statusBadge: 'LIVE SHOWCASE',
-    isSelfInitiated: false,
-    coverImage: '/og-image.png',
+    focus: 'Editorial Showcase & Custom Frontend',
+    deliverable: 'Responsive Web Experience',
     liveUrl: 'https://sanyamarts.vercel.app',
     liveLabel: 'sanyamarts.vercel.app',
-    liveDemoUrl: 'https://sanyamarts.vercel.app',
     githubUrl: 'https://github.com/Diven10/Sanyam_Arts',
-    contextProblem:
-      'Handcrafted art and boutique collections lose their emotional weight inside cluttered, cookie-cutter e-commerce templates.',
-    objectives: [
-      'Give handcrafted work generous breathing room and editorial pacing.',
-      'Replace template chrome with restrained typography and crisp image framing.',
-      'Deliver effortless, mobile-first browsing across desktop and phone screens.',
-    ],
-    roleAndContributions: [
-      'Creative direction, editorial layout system, and typography pairing.',
-      'Custom responsive frontend built for fast loading and tactile motion.',
-      'Production deployment and ongoing performance tuning on Vercel.',
-    ],
-    designAndTechnicalApproach:
-      'Built around restrained hairline dividers, calm neutral surfaces, and uncluttered navigation so each artwork commands immediate focus.',
-    keyFeatures: [
+    imagePath: '/images/projects/sanyam-arts.png',
+    summary:
+      'A calm, editorial web experience designed to let handcrafted work take center stage—replacing cluttered templates with clean typography, tactile pacing, and effortless browsing.',
+    brief:
+      'Handcrafted work loses its quiet presence inside crowded, cookie-cutter templates. Sanyam Arts needed a gallery-like digital home where pieces could breathe—free of visual clutter, loud pop-ups, or generic storefront chrome.',
+    approach:
+      'We anchored the layout in generous editorial spacing, restrained typography, and clear navigation. Collections are presented responsively across phone and desktop so the visual rhythm stays calm and deliberate from the first fold onward.',
+    highlights: [
       {
-        title: 'Editorial Gallery Layout',
+        title: 'Mobile-first browsing',
         description:
-          'Balanced spacing and thoughtful visual hierarchy keep handcrafted pieces front and center.',
+          'Thoughtful spacing, legible type scale, and smooth touch navigation designed for visitors arriving on phones.',
       },
       {
-        title: 'Mobile-First Browsing',
+        title: 'Restrained visual hierarchy',
         description:
-          'Touch-friendly, responsive framing engineered to feel composed on every screen size.',
+          'Minimal hairline structure and uncluttered framing ensure handcrafted work remains the focal point.',
+      },
+      {
+        title: 'Custom frontend implementation',
+        description:
+          'Built from scratch without recycled theme bloat, deployed cleanly on Vercel for fast initial loads.',
       },
     ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-    nextProjectId: 'gdg-recruitment2',
+    nextSlug: 'gdg-recruitment',
   },
   {
-    id: 'gdg-recruitment2',
-    number: '02',
-    slug: 'gdg-recruitment2',
+    id: 'gdg-recruitment',
+    slug: 'gdg-recruitment',
+    index: '02',
     title: 'GDG on Campus VITM Recruitment',
+    filterCategory: 'Web Platforms',
     tag: 'Interactive Web Experience · Campus Platform',
-    category: 'Interactive Web Experience · Campus Platform',
-    shortDescription:
-      'A structured, responsive recruitment portal built for Google Developer Groups on Campus at VIT Mumbai—turning applications and domain discovery into a fast, cohesive digital experience.',
-    summary:
-      'A structured, responsive recruitment portal built for Google Developer Groups on Campus at VIT Mumbai—turning applications and domain discovery into a fast, cohesive digital experience.',
-    statusBadge: 'LIVE PLATFORM',
-    isSelfInitiated: false,
-    coverImage: '/og-image.png',
+    focus: 'Interactive Recruitment & Discovery Flow',
+    deliverable: 'Responsive Campus Portal',
     liveUrl: 'https://gdg-recruitment2.vercel.app',
     liveLabel: 'gdg-recruitment2.vercel.app',
-    liveDemoUrl: 'https://gdg-recruitment2.vercel.app',
-    contextProblem:
-      'Standard forms and fragmented announcement threads create friction during campus recruitment drives and blur organizational identity.',
-    objectives: [
-      'Present domains and role expectations clearly so applicants can self-select with confidence.',
-      'Deliver a fast, cohesive, mobile-first application experience.',
-      'Maintain high visual polish under peak student traffic.',
-    ],
-    roleAndContributions: [
-      'End-to-end interface design and responsive frontend architecture.',
-      'Interactive domain discovery and streamlined recruitment flow.',
-      'Zero-downtime deployment on Vercel.',
-    ],
-    designAndTechnicalApproach:
-      'Designed as a focused, high-speed web experience with clear section pacing, accessible controls, and smooth client-side navigation.',
-    keyFeatures: [
+    imagePath: '/images/projects/gdg-recruitment.png',
+    summary:
+      'A structured, responsive recruitment portal built for Google Developer Groups on Campus at VIT Mumbai—turning applications and domain discovery into a fast, cohesive digital experience.',
+    brief:
+      'Campus recruitment drives often scatter information across static posters, long messages, and flat forms. GDG on Campus VIT Mumbai needed a single cohesive portal that centralized domain discovery and streamlined the applicant journey.',
+    approach:
+      'We structured the experience around a strong typographic hierarchy and clear application steps. Layouts adapt seamlessly between mobile and desktop so prospective members can understand each domain and apply without friction.',
+    highlights: [
       {
-        title: 'Cohesive Domain Discovery',
+        title: 'Guided domain exploration',
         description:
-          'Structured breakdown of tracks and responsibilities so candidates immediately find their fit.',
+          'Clear breakdown of teams and roles helps applicants quickly discover where their strengths fit.',
       },
       {
-        title: 'Streamlined Application Flow',
+        title: 'Streamlined onboarding flow',
         description:
-          'Fast, responsive submission experience built to reduce drop-off on mobile devices.',
+          'Focused step-by-step experience built to keep applicants moving smoothly from discovery to submission.',
+      },
+      {
+        title: 'Fast Vercel deployment',
+        description:
+          'Engineered as a responsive, reliable web platform ready to handle peak campus recruitment traffic.',
       },
     ],
-    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Vercel'],
-    nextProjectId: 'innovest',
+    nextSlug: 'innovest',
   },
   {
     id: 'innovest',
-    number: '03',
     slug: 'innovest',
+    index: '03',
     title: 'Innovest',
+    filterCategory: 'Web Platforms',
     tag: 'Digital Product · Full-Stack Platform',
-    category: 'Digital Product · Full-Stack Platform',
-    shortDescription:
-      'An end-to-end digital product engineered for clarity and speed—combining structured data presentation with a frictionless, modern user flow.',
-    summary:
-      'An end-to-end digital product engineered for clarity and speed—combining structured data presentation with a frictionless, modern user flow.',
-    statusBadge: 'FULL-STACK PLATFORM',
-    isSelfInitiated: false,
-    coverImage: '/og-image.png',
+    focus: 'Full-Stack Architecture & Data Clarity',
+    deliverable: 'End-to-End Web Product',
     liveUrl: 'https://innovest-mocha.vercel.app',
     liveLabel: 'innovest-mocha.vercel.app',
-    liveDemoUrl: 'https://innovest-mocha.vercel.app',
     githubUrl: 'https://github.com/Diven10/Innovest',
-    contextProblem:
-      'Complex product and venture information often feels dense and difficult to scan, slowing down decision-making for founders and users alike.',
-    objectives: [
-      'Structure complex data into clear, scannable views without visual clutter.',
-      'Engineer a fast, modern full-stack user flow from landing to interaction.',
-      'Ensure consistent visual quality across desktop and mobile viewports.',
-    ],
-    roleAndContributions: [
-      'Full-stack architecture and modular component design.',
-      'Data presentation, UI polish, and responsive motion choreography.',
-      'Production deployment and verification on Vercel.',
-    ],
-    designAndTechnicalApproach:
-      'Combines strict TypeScript modular architecture with restrained motion and clean data layouts engineered for clarity and speed.',
-    keyFeatures: [
+    imagePath: '/images/projects/innovest.png',
+    summary:
+      'An end-to-end digital product engineered for clarity and speed—combining structured data presentation with a frictionless, modern user flow.',
+    brief:
+      'Presenting structured information clearly without overwhelming the user is a common product challenge. Innovest required a clean, functional web product capable of turning complex details into a calm, scannable experience.',
+    approach:
+      'Built on a component-driven architecture with legible data states and crisp responsive interactions. Every screen prioritizes clarity over ornament so users can navigate information quickly on any device.',
+    highlights: [
       {
-        title: 'Structured Data Presentation',
+        title: 'Full-stack product execution',
         description:
-          'Clean visual hierarchy makes dense information effortless to digest at a glance.',
+          'Engineered end-to-end with modular, maintainable components structured for future iteration.',
       },
       {
-        title: 'Frictionless User Flow',
+        title: 'Fast page rendering',
         description:
-          'Fast, responsive interactions tuned for both desktop exploration and mobile use.',
+          'Lightweight assets and clean interaction patterns keep navigation responsive across desktop and mobile.',
+      },
+      {
+        title: 'Deployed on Vercel',
+        description:
+          'Shipped with modern build tooling and continuous production deployment.',
       },
     ],
-    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Vercel'],
-    nextProjectId: 'sanyam-arts',
+    nextSlug: 'sanyam-arts',
   },
 ];
+
+export function getProjectBySlug(slug: string | undefined): Project | undefined {
+  if (!slug) return undefined;
+  return PROJECTS.find((p) => p.slug === slug);
+}
+
+export function getNextProject(currentSlug: string): Project {
+  const current = getProjectBySlug(currentSlug);
+  const next = current ? getProjectBySlug(current.nextSlug) : undefined;
+  return next ?? PROJECTS[0];
+}
