@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
               className="inline-flex items-center gap-2 text-[#292622] hover:text-[#756F65] transition-colors"
               aria-label={`${siteConfig.name} Home`}
             >
-              <EvoriqueMark className="w-4 h-4" />
+              <EvoriqueMark className="w-5 h-5" />
               <span className="font-serif text-xl tracking-normal font-normal">
                 {siteConfig.wordmark}
               </span>

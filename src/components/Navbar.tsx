@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
             className="group inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#292622]"
             aria-label={`${siteConfig.name} Home`}
           >
-            <EvoriqueMark className="w-[18px] h-[18px] text-[#292622] transition-opacity duration-200 group-hover:opacity-75" />
+            <EvoriqueMark className="w-6 h-6 sm:w-[26px] sm:h-[26px] transition-opacity duration-200 group-hover:opacity-80" />
             <span className="font-serif text-2xl sm:text-[26px] tracking-normal font-normal text-[#292622] group-hover:text-[#756F65] transition-colors">
               {siteConfig.wordmark}
             </span>
