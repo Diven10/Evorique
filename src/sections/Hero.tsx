@@ -86,7 +86,7 @@ export const Hero: React.FC = () => {
             to="/work"
             className="w-full sm:w-auto inline-flex items-center justify-center border border-[#292622] bg-[#292622] text-[#F5F1E7] hover:bg-[#3D3934] font-serif italic text-lg sm:text-[19px] px-8 py-3.5 transition-colors duration-200 shadow-sm"
           >
-            View selected work
+            Our work
           </Link>
 
           <Link
