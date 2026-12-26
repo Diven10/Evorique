@@ -26,61 +26,73 @@ const OFFERINGS = [
 ];
 
 interface PackageTier {
+  number: string;
   name: string;
   badge?: string;
+  timeline: string;
   foundingInr: string;
   standardInr: string;
   internationalUsd: string;
-  description: string;
   features: string[];
   recommended?: boolean;
 }
 
 const PACKAGES: PackageTier[] = [
   {
-    name: 'Launch Store',
-    badge: 'Starter',
-    foundingInr: '₹15,000 – ₹20,000',
-    standardInr: '₹25,000 – ₹35,000',
-    internationalUsd: '$500 – $700',
-    description: 'A sharp, custom editorial home for boutique brands moving beyond Instagram DMs.',
+    number: '01',
+    name: 'Brand Site',
+    timeline: '~7–10 days',
+    foundingInr: '₹10,000',
+    standardInr: '₹18,000',
+    internationalUsd: '$350 – $500',
     features: [
-      '4-page custom site (Home, Collection, Product Page, About/Contact)',
-      'Mobile-first UI with clean typography & hairline pacing',
-      'WhatsApp & UPI direct checkout flow',
-      'Fast Vercel deployment with full handover',
+      'Up to 5 custom pages',
+      'Mobile-first editorial layout',
+      'WhatsApp / inquiry form',
+      'Basic SEO & analytics',
     ],
   },
   {
-    name: 'Full Storefront',
+    number: '02',
+    name: 'Starter Store',
     badge: 'Recommended',
-    foundingInr: '₹25,000 – ₹35,000',
-    standardInr: '₹40,000 – ₹60,000',
-    internationalUsd: '$850 – $1,200',
-    description: 'Complete custom commerce experience ready to take card, UPI, and wallet payments.',
+    timeline: '~10–14 days',
+    foundingInr: '₹16,000',
+    standardInr: '₹28,000',
+    internationalUsd: '$550 – $750',
     features: [
-      'Everything in Launch Store',
-      'Razorpay / payment gateway integration',
-      'Slide-out cart drawer & product variant selector',
-      'Basic SEO metadata & analytics setup',
+      'Custom catalog up to 25 products',
+      'Collections & filters',
+      'Cart sending structured orders straight to WhatsApp or UPI',
+      'Mobile-first editorial layout',
     ],
     recommended: true,
   },
   {
-    name: 'Custom Flagship',
-    badge: 'Bespoke',
-    foundingInr: '₹45,000 – ₹65,000',
-    standardInr: '₹75,000+',
-    internationalUsd: '$1,500+',
-    description: 'Tailored storytelling and custom product infrastructure for scaling brands.',
+    number: '03',
+    name: 'Full Online Store',
+    timeline: '~2–3 weeks',
+    foundingInr: '₹28,000',
+    standardInr: '₹48,000',
+    internationalUsd: '$850 – $1,200',
     features: [
-      'Everything in Full Storefront',
-      'Bespoke scroll animations & interactive storytelling',
-      'Custom admin / inventory dashboard (e.g., Supabase)',
-      'Extended launch support & architectural polish',
+      'Custom store up to 40 products',
+      'Razorpay checkout (UPI / cards / netbanking)',
+      'Order alerts & basic COD / shipping setup',
+      'Simple inventory edit flow',
     ],
   },
 ];
+
+const STUDIO_CARE = {
+  name: 'Studio Care',
+  badge: 'Optional',
+  foundingInr: '₹2,000 / mo',
+  standardInr: '₹3,500 / mo',
+  timeline: 'Ongoing',
+  description:
+    'Up to 4 product/content updates a month, minor tweaks, speed/uptime checks, priority WhatsApp support (or ₹750–₹1,500 per ad-hoc batch).',
+};
 
 const PROCESS_TIMELINE = [
   {
@@ -119,7 +131,7 @@ const FAQ_ITEMS: AccordionItem[] = [
     number: '02',
     question: 'How long does a typical build take?',
     answer:
-      'Typically 2–3 weeks for Launch Store and Full Storefront builds, depending on how quickly product photos, pricing, and brand copy are ready. Custom Flagship builds are scoped individually with a clear milestone calendar up front.',
+      'Typically ~7–10 days for a Brand Site, ~10–14 days for a Starter Store, and ~2–3 weeks for a Full Online Store, depending on how quickly product photos, pricing, and brand copy are ready.',
   },
   {
     id: 'ownership',
@@ -133,14 +145,14 @@ const FAQ_ITEMS: AccordionItem[] = [
     number: '04',
     question: 'How do payments and milestones work?',
     answer:
-      'For builds under ₹45,000, we work on a simple 50% deposit to lock your start date and 50% final payment upon staging approval before live domain connection. For builds of ₹45,000+, payments split into 40% / 30% / 30% across milestones.',
+      'We work on a simple 50% deposit to lock your start date and 50% final payment upon staging approval before live domain connection. For larger custom builds, milestones are clearly mapped up front.',
   },
   {
     id: 'after-launch',
     number: '05',
     question: 'What happens after launch?',
     answer:
-      'Your site is handed over ready to take orders, along with a concise guide covering day-to-day basics. If you prefer ongoing support, our optional care retainer is ₹3,000 – ₹6,000/month for minor product or banner updates, layout tweaks, and uptime checks.',
+      'Your site is handed over ready to take orders, along with a concise guide covering day-to-day basics. For ongoing support, optional Studio Care is ₹2,000/mo founding rate (standard ₹3,500/mo) for up to 4 product/content updates a month, minor tweaks, speed/uptime checks, and priority WhatsApp support—or ₹750–₹1,500 per ad-hoc batch.',
   },
 ];
 
@@ -245,9 +257,14 @@ export const ServicesPage: React.FC = () => {
               >
                 <div className="space-y-6">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-serif text-3xl font-normal tracking-tight text-[#292622]">
-                      {pkg.name}
-                    </h3>
+                    <div className="space-y-1">
+                      <span className="block font-sans text-[11px] tracking-[0.12em] text-[#756F65]">
+                        {pkg.number}
+                      </span>
+                      <h3 className="font-serif text-3xl font-normal tracking-tight text-[#292622]">
+                        {pkg.name}
+                      </h3>
+                    </div>
                     {pkg.badge && (
                       <span
                         className={`font-sans text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 border ${
@@ -263,21 +280,23 @@ export const ServicesPage: React.FC = () => {
 
                   <div className="space-y-1 border-y border-[#D8D1C5] py-4">
                     <p className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#756F65]">
-                      {region === 'IN' ? 'Founding Rate' : 'Indicative International Rate'}
+                      {region === 'IN' ? 'Founding Rate (Slots 1–5)' : 'Indicative International Rate'}
                     </p>
                     <p className="font-serif text-3xl font-normal text-[#292622]">
                       {region === 'IN' ? pkg.foundingInr : pkg.internationalUsd}
                     </p>
-                    {region === 'IN' && (
-                      <p className="font-sans text-xs text-[#756F65]">
-                        Standard: <span className="line-through">{pkg.standardInr}</span>
-                      </p>
-                    )}
+                    <div className="flex items-center justify-between gap-2 pt-1 font-sans text-xs text-[#756F65]">
+                      {region === 'IN' ? (
+                        <span>
+                          Standard (Slot 6+):{' '}
+                          <span className="line-through">{pkg.standardInr}</span>
+                        </span>
+                      ) : (
+                        <span>Typical timeline</span>
+                      )}
+                      <span className="text-[#292622]">{pkg.timeline}</span>
+                    </div>
                   </div>
-
-                  <p className="font-sans text-sm leading-relaxed text-[#5E584F]">
-                    {pkg.description}
-                  </p>
 
                   <ul className="space-y-2.5">
                     {pkg.features.map((feat) => (
@@ -308,16 +327,50 @@ export const ServicesPage: React.FC = () => {
             ))}
           </div>
 
+          {/* Optional Studio Care Row */}
+          <div className="grid grid-cols-1 gap-6 border border-[#D8D1C5] bg-[#FAF7F0] p-7 sm:p-9 md:grid-cols-12 md:items-center md:gap-8">
+            <div className="space-y-1.5 md:col-span-4">
+              <div className="flex items-center gap-2.5">
+                <h3 className="font-serif text-2xl font-normal tracking-tight text-[#292622] sm:text-3xl">
+                  {STUDIO_CARE.name}
+                </h3>
+                <span className="border border-[#D8D1C5] px-2 py-0.5 font-sans text-[10px] uppercase tracking-[0.12em] text-[#756F65]">
+                  {STUDIO_CARE.badge}
+                </span>
+              </div>
+              <p className="font-sans text-xs text-[#756F65]">
+                {STUDIO_CARE.timeline} · Cancel anytime
+              </p>
+            </div>
+
+            <div className="space-y-1 md:col-span-3">
+              <p className="font-sans text-[10px] uppercase tracking-[0.12em] text-[#756F65]">
+                Founding Rate (Slots 1–5)
+              </p>
+              <p className="font-serif text-2xl font-normal text-[#292622]">
+                {STUDIO_CARE.foundingInr}
+              </p>
+              <p className="font-sans text-xs text-[#756F65]">
+                Standard (Slot 6+):{' '}
+                <span className="line-through">{STUDIO_CARE.standardInr}</span>
+              </p>
+            </div>
+
+            <p className="font-sans text-sm leading-relaxed text-[#5E584F] md:col-span-5">
+              {STUDIO_CARE.description}
+            </p>
+          </div>
+
           {/* Transparent Footnotes */}
           <div className="grid grid-cols-1 gap-6 border-t border-[#D8D1C5] pt-8 text-xs leading-relaxed text-[#5E584F] md:grid-cols-3 font-sans">
             <p>
               <strong className="font-medium text-[#292622]">Separate costs:</strong> Domain (~₹800–₹1,200/year), hosting/database plans, and payment gateway transaction fees (Razorpay typically ~2%) are billed directly to the client by those providers.
             </p>
             <p>
-              <strong className="font-medium text-[#292622]">Payment milestones:</strong> 50% deposit to lock your start date, 50% final payment on staging approval before live domain connection (40% / 30% / 30% for builds of ₹45,000+).
+              <strong className="font-medium text-[#292622]">Payment milestones:</strong> 50% deposit to lock your start date, 50% final payment on staging approval before live domain connection.
             </p>
             <p>
-              <strong className="font-medium text-[#292622]">Optional care retainer:</strong> ₹3,000 – ₹6,000/month for minor product or banner updates, layout tweaks, and uptime checks. International boutique builds typically range $500–$1,200.
+              <strong className="font-medium text-[#292622]">Ad-hoc updates:</strong> No retainer needed? Small updates can be booked at ₹750–₹1,500 per batch whenever you launch a new drop.
             </p>
           </div>
         </section>

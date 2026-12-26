@@ -10,9 +10,10 @@ const PROJECT_TYPES = [
 ];
 
 const PACKAGE_OPTIONS = [
-  'Launch Store',
-  'Full Storefront',
-  'Custom Flagship',
+  'Brand Site',
+  'Starter Store',
+  'Full Online Store',
+  'Studio Care',
   'Not sure yet',
 ];
 
