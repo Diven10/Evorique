@@ -19,10 +19,10 @@ export const siteConfig: SiteConfig = {
   etymology: 'Evolution × Origin × Unique',
   description:
     'Evorique is a creative technology studio crafting template-free storefronts and digital products for boutique D2C brands and modern founders.',
-  email: 'contact@evorique.dev',
-  github: 'https://github.com/Diven10',
+  email: 'helloevorique@gmail.com',
+  github: '',
   location: 'Mumbai, India',
-  instagram: '',
+  instagram: 'https://instagram.com/evoriquestudios',
   whatsappNumber: '',
   formEndpoint: '',
 };

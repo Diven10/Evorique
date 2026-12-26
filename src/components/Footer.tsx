@@ -73,15 +73,6 @@ export const Footer: React.FC = () => {
           </a>
 
           <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-serif text-base text-[#756F65] hover:text-[#292622] transition-colors"
-            >
-              GitHub
-            </a>
-
             {siteConfig.instagram && (
               <a
                 href={siteConfig.instagram}

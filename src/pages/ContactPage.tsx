@@ -411,16 +411,6 @@ export const ContactPage: React.FC = () => {
                 Elsewhere
               </p>
               <div className="flex flex-col items-start gap-2.5">
-                <a
-                  href={siteConfig.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 font-serif text-xl text-[#292622] transition-colors hover:text-[#756F65]"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-
                 {siteConfig.instagram && (
                   <a
                     href={siteConfig.instagram}
@@ -428,7 +418,7 @@ export const ContactPage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="group inline-flex items-center gap-1 font-serif text-xl text-[#292622] transition-colors hover:text-[#756F65]"
                   >
-                    <span>Instagram</span>
+                    <span>Instagram (@evoriquestudios)</span>
                     <ArrowUpRight className="h-4 w-4 stroke-[1.5] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}

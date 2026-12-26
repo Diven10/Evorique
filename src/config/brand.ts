@@ -34,9 +34,9 @@ export const BRAND: BrandConfig = {
   location: siteConfig.location,
   socials: [
     {
-      label: 'GitHub',
-      url: siteConfig.github,
-      handle: 'Diven10',
+      label: 'Instagram',
+      url: siteConfig.instagram,
+      handle: '@evoriquestudios',
     },
   ],
   navLinks: [
